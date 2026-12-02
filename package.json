@@ -1,0 +1,34 @@
+{
+  "name": "nvmmap-viewer",
+  "displayName": "NvmMap — NVM Data-Flash Dump Analyzer",
+  "description": "Analyze water-meter NVM data-flash dumps: append-log banks, entry CRC-32 validation, commit blocks, torn-write detection, and live record reconstruction.",
+  "version": "0.1.0",
+  "publisher": "MohamedHakeem",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Mo-Hakeem/nvmmap-viewer.git" },
+  "keywords": ["nvm", "data-flash", "forensics", "crc32", "embedded", "firmware", "storage"],
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Visualization", "Other"],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "nvmmap.nvmView",
+        "displayName": "NvmMap Analyzer",
+        "selector": [{ "filenamePattern": "*.bin" }],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      { "command": "nvmmap.openAnalyzer", "title": "Open NvmMap Analyzer", "icon": "$(database)" }
+    ],
+    "menus": {
+      "editor/title": [
+        { "command": "nvmmap.openAnalyzer", "when": "resourceLangId == binary", "group": "navigation" }
+      ]
+    }
+  },
+  "scripts": { "vscode:prepublish": "npm run compile", "compile": "tsc -p ./", "watch": "tsc -watch -p ./", "test": "npm run compile && node --test test/" },
+  "devDependencies": { "@types/node": "^20.0.0", "@types/vscode": "^1.85.0", "typescript": "^5.4.0" }
+}
